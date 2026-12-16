@@ -108,6 +108,49 @@
       .service-grid,.gallery{grid-template-columns:1fr}.hero-actions{display:grid}.hero-actions .btn{width:100%}.footer-inner{display:grid}
     }
     @media(max-width:430px){.highlight-grid{grid-template-columns:1fr}}
+      /* Profile / field journal visual system */
+    :root{--max:1120px;--accent:#345744;--accent-soft:#e4ede4;--text:#203b30}
+    html{scroll-padding-top:110px}
+    a:focus-visible{outline:3px solid #a77838;outline-offset:4px}
+    .hero{padding:34px 0 18px}
+    .hero-box{background:#203b30;color:#fffdf5;border:0;border-radius:22px;padding:36px;grid-template-columns:minmax(0,1.45fr) minmax(200px,.65fr);gap:32px}
+    .hero-box .lead{color:#e0e8dc}
+    .hero-kicker,.section-kicker{font-size:.74rem;font-weight:700;letter-spacing:.18em;margin-bottom:9px}
+    .hero-kicker{color:#d7dcb9}.section-kicker{color:#526b56}
+    .hero-role{font-weight:700;color:#e4cf9f;margin:0 0 14px}
+    .hero-actions .btn{background:#f5edda;color:#203b30;border-color:#f5edda;border-radius:10px;min-height:44px}
+    .hero-actions .secondary{background:transparent;color:#fffdf5;border-color:#a8b9a5}
+    .profile-photo{width:min(100%,300px);aspect-ratio:4/5;border-radius:16px;border:0;box-shadow:none;background:#dce6d8}
+    .profile-photo img{object-position:center}
+    .profile-fallback{z-index:0}.profile-photo img{position:relative;z-index:1}
+    .jump-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .jump-nav a{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:.88rem;color:var(--accent)}
+    .highlight-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .highlight{padding:18px 16px;border-radius:12px}
+    .highlight-number{font-size:clamp(1.15rem,2.6vw,1.8rem)}
+    .section{padding:18px 0 30px;scroll-margin-top:10px}
+    .section-head{border-bottom:1px solid var(--line);padding-bottom:12px}
+    .section-head h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:7px}
+    .card{border-radius:16px;box-shadow:none}
+    .service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .service-card{border-radius:14px;position:relative;padding:22px;display:flex;flex-direction:column;gap:4px}
+    .service-icon{font-size:.83rem;letter-spacing:.1em;color:var(--accent);font-weight:800;margin:0}
+    .service-card h3{font-size:1.18rem;margin:3px 0 6px}
+    .service-card p{flex:1}
+    .service-link{font-size:.9rem;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px;margin-top:12px}
+    .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .gallery-item{margin:0;background:#e9e6db;border-radius:14px}
+    .gallery-item img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#e9e6db}
+    .gallery-item figcaption{background:#fff;padding:9px 13px;font-size:.9rem;color:var(--muted)}
+    .contact-card{background:#203b30;color:#fffdf5;border:0;grid-template-columns:minmax(0,1fr)}
+    .contact-card p{color:#e0e8dc}
+    .contact-card .btn{background:#f5edda;color:#203b30;border-color:#f5edda;border-radius:10px;justify-self:start}
+    .contact-card .social-link{background:transparent;color:#fffdf5;border-color:#9aac9d}
+    .contact-check{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+    .contact-check span{font-size:.85rem;border:1px solid #789183;border-radius:8px;padding:5px 10px;color:#e0e8dc}
+    @media(max-width:820px){.hero-box{grid-template-columns:1fr}.profile-photo{grid-row:1;width:min(65%,240px);aspect-ratio:1/1}.highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){html{scroll-padding-top:122px}.hero{padding:22px 0 12px}.hero-box{padding:24px 20px;gap:20px}.service-grid{grid-template-columns:1fr}.gallery{gap:8px}.gallery-item figcaption{font-size:.8rem;padding:7px}.highlight{padding:12px}.contact-card .btn{justify-self:stretch}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
   <link rel="stylesheet" href="https://www.weiweipaigu.com/shared/navbar.css" />
   <script src="https://www.weiweipaigu.com/shared/navbar.js" defer></script>
@@ -130,12 +173,12 @@
     <div class="wrap">
       <div class="hero-box">
         <div>
-          <h1>關於瑋瑋老師 / About</h1>
+          <div class="hero-kicker">ABOUT / FIELD EDUCATOR</div><h1>瑋瑋老師</h1><p class="hero-role">生態講師・自然導覽・科普作家</p>
           <p class="lead">我喜歡帶著大家走進自然，也喜歡把那些看似艱深的生物知識，變成小朋友聽得懂、大人也會覺得有趣的故事。</p>
           <p class="lead">從城市公園、夜間步道，到溪流、森林與校園，只要願意多停一下、多看一眼，我們身邊其實一直都有很多值得認識的生命。</p>
           <div class="hero-actions">
             <a class="btn" href="https://calendar.weiweipaigu.com">看看近期活動</a>
-            <a class="btn secondary" href="mailto:wesker.hung@outlook.com">合作與邀約</a>
+            <a class="btn secondary" href="#contact">合作與邀約</a>
           </div>
         </div>
 
@@ -144,6 +187,7 @@
           <img src="images/profile.jpg" alt="瑋瑋老師" onload="document.getElementById('profileFallback').style.display='none'" onerror="this.style.display='none'">
         </div>
       </div>
+      <nav class="jump-nav" aria-label="本頁內容"><a href="#services">服務與邀約</a><a href="#story">教學理念</a><a href="#experience">學經歷</a><a href="#gallerySection">活動紀錄</a><a href="#contact">聯絡方式</a></nav>
     </div>
   </header>
 
@@ -159,10 +203,34 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="services">
       <div class="wrap">
         <div class="section-head">
-          <h2>我在做什麼？</h2>
+          <div class="section-kicker">01 / WORK WITH ME</div><h2>可以找我做什麼？</h2>
+          <p>活動內容可以依對象、地點、年齡與時間長度調整。</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">01 / FIELD GUIDING</div><h3>戶外生態導覽</h3><p>城市公園、郊山步道、溪流與其他自然場域的日間或夜間觀察活動。可客製化包團或是散團活動。</p><a class="service-link" href="https://explore.weiweipaigu.com/">探索活動路線 →</a></article>
+          <article class="service-card"><div class="service-icon">02 / FAMILY</div><h3>親子自然教育</h3><p>以故事、觀察與互動為主，讓孩子與家長一起認識台灣身邊的野生動物。走讀是了解自己生長這塊土地故事的好方法。</p><a class="service-link" href="https://calendar.weiweipaigu.com/">查看近期活動 →</a></article>
+          <article class="service-card"><div class="service-icon">03 / EDUCATION</div><h3>校園課程與講座</h3><p>依年級與課程需求設計生態、演化、動物行為、保育等主題內容。進班或大演講廳都沒問題喔!</p><a class="service-link" href="#contact">洽詢課程 →</a></article>
+          <article class="service-card"><div class="service-icon">04 / GROUPS</div><h3>企業／團體活動</h3><p>可依團體需求規劃自然體驗、科普分享或戶外導覽。合作過賽諾菲、國泰人壽、華新集團、台北市公訓處...等。</p><a class="service-link" href="#contact">洽詢團體合作 →</a></article>
+          <article class="service-card"><div class="service-icon">05 / AFTER DARK</div><h3>夜間生態觀察</h3><p>以兩棲爬蟲、夜行性昆蟲、鳥類與哺乳類等夜間動物為主要觀察對象。怕熱的朋友首選就是這個了!</p><a class="service-link" href="https://explore.weiweipaigu.com/">探索活動路線 →</a></article>
+          <article class="service-card"><div class="service-icon">06 / ENGLISH</div><h3>英文生態導覽</h3><p>可為海外訪客、國際團體或學術交流活動提供英文自然導覽。當然我的中文導覽比較好笑...</p><a class="service-link" href="#contact">洽詢英文導覽 →</a></article>
+        </div>
+
+        <div class="topic-row" aria-label="常見主題">
+          <span class="topic">兩棲爬蟲</span><span class="topic">鳥類</span><span class="topic">蜘蛛</span><span class="topic">昆蟲</span>
+          <span class="topic">動物行為</span><span class="topic">演化</span><span class="topic">城市生態</span>
+          <span class="topic">生態保育</span><span class="topic">夜間觀察</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">02 / PHILOSOPHY</div><h2>我在做什麼？</h2>
           <p>不只找動物，更希望讓觀察變成理解自然的一種方式。</p>
         </div>
 
@@ -181,15 +249,16 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="experience">
       <div class="wrap">
+        <div class="section-head"><div class="section-kicker">03 / BACKGROUND</div><h2>學經歷與專業背景</h2></div>
         <div class="two-col">
           <article class="card">
             <h2>學習背景</h2>
             <div class="timeline">
               <div class="timeline-item">
                 <div class="timeline-title">國立臺灣大學 海洋研究所 生物組｜碩士</div>
-                <div class="timeline-text">即使不黯水性，一樣可以研究魚。</div>
+                <div class="timeline-text">即使不諳水性，一樣可以研究魚。</div>
               </div>
               <div class="timeline-item">
                 <div class="timeline-title">國立中興大學 生命科學系｜學士</div>
@@ -214,60 +283,38 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>可以找我做什麼？</h2>
-          <p>活動內容可以依對象、地點、年齡與時間長度調整。</p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card"><div class="service-icon">🌿</div><h3>戶外生態導覽</h3><p>城市公園、郊山步道、溪流與其他自然場域的日間或夜間觀察活動。可課制化包團或是散團活動。</p></article>
-          <article class="service-card"><div class="service-icon">👨‍👩‍👧‍👦</div><h3>親子自然教育</h3><p>以故事、觀察與互動為主，讓孩子與家長一起認識台灣身邊的野生動物。走讀是了解自己生長這塊土地故事的好方法。</p></article>
-          <article class="service-card"><div class="service-icon">🏫</div><h3>校園課程與講座</h3><p>依年級與課程需求設計生態、演化、動物行為、保育等主題內容。進班或大演講廳都沒問題喔!</p></article>
-          <article class="service-card"><div class="service-icon">🎤</div><h3>企業／團體活動</h3><p>可依團體需求規劃自然體驗、科普分享或戶外導覽。合作過賽諾菲、國泰人壽、華新集團、台北市公訓處...等。</p></article>
-          <article class="service-card"><div class="service-icon">🔦</div><h3>夜間生態觀察</h3><p>以兩棲爬蟲、夜行性昆蟲、鳥類與哺乳類等夜間動物為主要觀察對象。怕熱的朋友首選就是這個了!</p></article>
-          <article class="service-card"><div class="service-icon">🌏</div><h3>英文生態導覽</h3><p>可為海外訪客、國際團體或學術交流活動提供英文自然導覽。當然我的中文導覽比較好笑...</p></article>
-        </div>
-
-        <div class="topic-row" aria-label="常見主題">
-          <span class="topic">兩棲爬蟲</span><span class="topic">鳥類</span><span class="topic">蜘蛛</span><span class="topic">昆蟲</span>
-          <span class="topic">動物行為</span><span class="topic">演化</span><span class="topic">城市生態</span>
-          <span class="topic">生態保育</span><span class="topic">夜間觀察</span>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="section" id="gallerySection">
       <div class="wrap">
         <div class="section-head">
-          <h2>活動紀錄</h2>
+          <div class="section-kicker">04 / FIELD NOTES</div><h2>活動紀錄</h2>
           <p>一些在戶外、課堂與自然裡留下的畫面。</p>
         </div>
 
         <div class="gallery" id="gallery">
-          <div class="gallery-item"><img src="images/about1.jpg" alt="瑋瑋老師生態導覽活動照片" loading="lazy" onerror="removeGalleryItem(this)"></div>
-          <div class="gallery-item"><img src="images/about2.jpg" alt="親子自然教育活動照片" loading="lazy" onerror="removeGalleryItem(this)"></div>
-          <div class="gallery-item"><img src="images/about3.jpg" alt="夜間生態觀察活動照片" loading="lazy" onerror="removeGalleryItem(this)"></div>
-          <div class="gallery-item"><img src="images/about4.jpg" alt="戶外生態課程活動照片" loading="lazy" onerror="removeGalleryItem(this)"></div>
+          <figure class="gallery-item"><img src="images/about1.jpg" alt="瑋瑋老師生態導覽活動照片" loading="lazy" decoding="async" onerror="removeGalleryItem(this)"><figcaption>瑋瑋老師生態導覽活動</figcaption></figure>
+          <figure class="gallery-item"><img src="images/about2.jpg" alt="親子自然教育活動照片" loading="lazy" decoding="async" onerror="removeGalleryItem(this)"><figcaption>親子自然教育活動</figcaption></figure>
+          <figure class="gallery-item"><img src="images/about3.jpg" alt="夜間生態觀察活動照片" loading="lazy" decoding="async" onerror="removeGalleryItem(this)"><figcaption>夜間生態觀察活動</figcaption></figure>
+          <figure class="gallery-item"><img src="images/about4.jpg" alt="戶外生態課程活動照片" loading="lazy" decoding="async" onerror="removeGalleryItem(this)"><figcaption>戶外生態課程活動</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="contact">
       <div class="wrap">
         <article class="card contact-card">
           <div>
-            <h2>合作、講座或活動邀約</h2>
+            <div class="hero-kicker">05 / GET IN TOUCH</div><h2>合作、講座或活動邀約</h2>
             <p>如果想討論生態導覽、校園課程、團體活動、內容合作或其他自然教育相關邀約，歡迎透過 E-mail 或社群平台聯絡。</p>
-            <div class="socials">
+            <p>來信時若方便，可先提供以下資訊，讓我更快了解你的需求。</p><div class="contact-check"><span>活動對象與人數</span><span>預計日期與時長</span><span>地點</span><span>希望的主題</span></div><div class="socials">
               <a class="social-link" href="mailto:wesker.hung@outlook.com">E-mail</a>
               <a class="social-link" href="https://www.facebook.com/weiweipaigu" target="_blank" rel="noopener noreferrer">Facebook</a>
               <a class="social-link" href="https://www.instagram.com/weiweipaigu/" target="_blank" rel="noopener noreferrer">Instagram</a>
               <a class="social-link" href="https://www.youtube.com/@weiweipaigu" target="_blank" rel="noopener noreferrer">YouTube</a>
             </div>
           </div>
-          <a class="btn" href="mailto:wesker.hung@outlook.com">聯絡瑋瑋老師</a>
+          <a class="btn" href="mailto:wesker.hung@outlook.com?subject=%E7%94%9F%E6%85%8B%E6%95%99%E8%82%B2%EF%BC%8F%E6%B4%BB%E5%8B%95%E5%90%88%E4%BD%9C%E9%82%80%E7%B4%84">寄信洽詢合作 →</a>
         </article>
       </div>
     </section>
