@@ -225,6 +225,12 @@
     @media(max-width:700px){html{scroll-padding-top:122px}.hero{padding:22px 0 12px}.hero-box{padding:24px 20px;gap:20px}.service-grid{grid-template-columns:1fr}.gallery{gap:8px}.gallery-item figcaption{font-size:.8rem;padding:7px}.highlight{padding:12px}.contact-card .btn{justify-self:stretch}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     .section-head .geo-summary{margin-top:10px;max-width:850px;color:var(--text);overflow-wrap:anywhere}.geo-summary a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .geo-evidence{margin-top:18px}
+    .geo-evidence h3{margin:0 0 10px;font-size:1.18rem}
+    .geo-evidence ul{margin:0;padding-left:1.3rem;display:grid;gap:8px}
+    .geo-evidence li,.geo-faq .service-card{min-width:0;overflow-wrap:anywhere}
+    .geo-evidence a,.geo-faq a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .geo-evidence a:focus-visible,.geo-faq a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       [hidden]{display:none!important}
   </style>
   <link rel="stylesheet" href="https://www.weiweipaigu.com/shared/navbar.css" />
@@ -262,7 +268,7 @@
           <img data-about-photo="profile_photo" src="images/profile.jpg" alt="瑋瑋老師">
         </div>
       </div>
-      <nav class="jump-nav" aria-label="本頁內容"><a href="#services">服務與邀約</a><a href="#story">教學理念</a><a href="#experience">學經歷</a><a href="#gallerySection">活動紀錄</a><a href="#contact">聯絡方式</a></nav>
+      <nav class="jump-nav" aria-label="本頁內容"><a href="#services">服務與邀約</a><a href="#story">教學理念</a><a href="#experience">學經歷</a><a href="#gallerySection">活動紀錄</a><a href="#faq">常見問題</a><a href="#contact">聯絡方式</a></nav>
     </div>
   </header>
 
@@ -357,10 +363,16 @@
             </div>
           </article>
         </div>
+        <article class="card geo-evidence" aria-labelledby="public-work-title">
+          <h3 id="public-work-title">研究與科普合作</h3>
+          <ul>
+            <li><strong>2016｜碩士研究：</strong>《金線魚科之分子系統分類》。<a href="https://www.oc.ntu.edu.tw/wp-content/uploads/2012/05/sopapers80-1.pdf#page=63">台大海洋研究所畢業論文目錄</a>。</li>
+            <li><strong>2025｜Podcast 訪談：</strong>受邀到<a href="https://castro.fm/share/podcast/13e8e0f0-3994-4af4-87d5-65083bfaa36d">《生態雜談》EP291–293</a>，聊聊從工程師走向生態講師的過程、生態導覽遇到的難題，以及 AI 對導覽的影響。</li>
+            <li><strong>2026｜科普書籍合作：</strong>為遠流出版的<a href="https://www.books.com.tw/products/0011047697">《紅衣亞可：不讀會危險的科學常識書 1》</a>及<a href="https://www.books.com.tw/products/0011057927">《可可寶拉：怪奇科學研究所 1》</a>撰寫推薦文。</li>
+          </ul>
+        </article>
       </div>
     </section>
-
-    
 
     <section class="section" id="gallerySection">
       <div class="wrap">
@@ -374,6 +386,22 @@
           <figure class="gallery-item"><img data-about-photo="gallery_2_photo" src="images/about2.jpg" alt="親子自然教育活動照片" loading="lazy" decoding="async"><figcaption data-about-text="gallery_2_caption">親子自然教育活動</figcaption></figure>
           <figure class="gallery-item"><img data-about-photo="gallery_3_photo" src="images/about3.jpg" alt="夜間生態觀察活動照片" loading="lazy" decoding="async"><figcaption data-about-text="gallery_3_caption">夜間生態觀察活動</figcaption></figure>
           <figure class="gallery-item"><img data-about-photo="gallery_4_photo" src="images/about4.jpg" alt="戶外生態課程活動照片" loading="lazy" decoding="async"><figcaption data-about-text="gallery_4_caption">戶外生態課程活動</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section geo-faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="section-kicker">FAQ / FIRST VISIT</div><h2 id="faq-title">第一次來撒野？</h2>
+          <p>幾個大家可能會想先知道的問題。</p>
+        </div>
+        <div class="two-col">
+          <article class="service-card"><h3>孩子第一次參加親子生態活動，怎麼選路線？</h3><p>先看看<a href="https://explore.weiweipaigu.com/">活動路線圖鑑</a>裡的適齡建議、體能需求和交通難度。不用一開始就挑戰很長的步道，從孩子走得舒服、有餘裕觀察的地方開始就很好。</p></article>
+          <article class="service-card"><h3>夜間生態觀察和白天的導覽有什麼不同？</h3><p>天黑後，同一片森林可能出現完全不同的聲音與生物。我們會放慢腳步，用眼睛和耳朵找尋夜行性動物，盡量不干擾牠們。出發前請依該場活動的行前通知準備照明、衣物與鞋子。</p></article>
+          <article class="service-card"><h3>怎麼查詢近期活動、報名與收費？</h3><p>到<a href="https://calendar.weiweipaigu.com/">活動行事曆</a>點選有活動的日期，就能查看場次時間、內容、費用和剩餘名額，再依該場次的說明報名。</p></article>
+          <article class="service-card"><h3>可以安排學校課程、企業包團或英文導覽嗎？</h3><p>可以！主要在台北、新北提供生態導覽與自然教育。歡迎透過<a href="#contact">聯絡方式</a>告訴我對象、年齡或年級、人數、日期、地點、時長與希望使用的語言，一起討論適合的活動。</p></article>
         </div>
       </div>
     </section>
