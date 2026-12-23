@@ -1,0 +1,127 @@
+/* Shared day/night palette, with the portrait and existing content kept in focus. */
+:root {
+  --accent:#345744;
+  --text:#203b30;
+  --muted:#53685c;
+  --accent-soft:#e4ede4;
+  --bg:#f7f5ef;
+  --page-top:#e9eee4;
+  --page-muted:#53685c;
+  --page-heading:#203b30;
+  --page-kicker:#526b56;
+  --page-link:#345744;
+  --page-line:#cbd8cc;
+  --hero-bg:#203b30;
+  --hero-fade:#385343;
+  --hero-muted:#e0e8dc;
+  --forest-distant:#8d9e79;
+  --forest-middle:#647f62;
+  --forest-near:#2e5945;
+  --forest-leaf:#9cb587;
+  --forest-line:#d4d7b1;
+  --forest-light:#ead39a;
+}
+:root[data-forest-theme="night"] {
+  --bg:#182d34;
+  --page-top:#25434b;
+  --page-muted:#d7e2da;
+  --page-heading:#f5f1e7;
+  --page-kicker:#c1d4c9;
+  --page-link:#ead39a;
+  --page-line:#577477;
+  --hero-bg:#142c39;
+  --hero-fade:#28505a;
+  --hero-muted:#e2e8e4;
+  --forest-distant:#58767b;
+  --forest-middle:#365c60;
+  --forest-near:#203b43;
+  --forest-leaf:#6c9291;
+  --forest-line:#a9c2ba;
+  --forest-light:#f2e0ac;
+}
+body {
+  font:16px/1.8 "Noto Sans TC","Microsoft JhengHei","PingFang TC","Segoe UI",sans-serif;
+  background:linear-gradient(172deg,var(--page-top) 0,var(--bg) 520px) no-repeat var(--bg);
+}
+.wrap,.nav .wrap { width:min(92%,1120px); }
+.nav { background:#f7f5ef; }
+.hero { padding:34px 0 18px; }
+.hero-box {
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  padding:32px 34px;
+  background:linear-gradient(115deg,var(--hero-bg) 20%,var(--hero-fade) 100%);
+  grid-template-columns:minmax(0,1.45fr) minmax(245px,.72fr);
+  gap:34px;
+}
+.hero-box>div { position:relative; z-index:1; min-width:0; }
+.hero h1 { font-size:clamp(1.95rem,4.2vw,2.75rem); letter-spacing:-.02em; margin:7px 0 10px; }
+.hero-box .lead,.contact-card p { color:var(--hero-muted); }
+.profile-photo { outline:1px solid #ead39a88; outline-offset:5px; }
+.hero-forest {
+  position:absolute;
+  right:0;
+  top:2px;
+  width:min(42%,440px);
+  height:calc(100% - 4px);
+  pointer-events:none;
+  user-select:none;
+}
+.hero-forest .night-detail { display:none; }
+:root[data-forest-theme="night"] .hero-forest .day-detail { display:none; }
+:root[data-forest-theme="night"] .hero-forest .night-detail { display:inline; }
+.hero-actions .btn,.jump-nav a,.contact-card .btn,.social-link { min-height:44px; }
+.jump-nav a { display:inline-flex; align-items:center; padding:7px 13px; border-radius:10px; font-weight:600; }
+.jump-nav a:hover { background:var(--accent-soft); }
+.section { padding:20px 0 28px; }
+.section-head { padding-bottom:14px; border-color:var(--page-line); }
+.section-head h2 { color:var(--page-heading); }
+.section-head .section-kicker { color:var(--page-kicker); }
+.section-head p,.section-head .geo-summary { color:var(--page-muted); line-height:1.8; }
+.section-head .geo-summary strong { color:var(--page-heading); }
+.section-head .geo-summary a { color:var(--page-link); }
+.card,.service-card,.highlight,.gallery-item { border-radius:16px; }
+.highlight { background:#fff; }
+.highlight-number { color:var(--accent); }
+.service-card { gap:6px; min-width:0; }
+.service-card h3 { line-height:1.45; overflow-wrap:anywhere; }
+.service-card p { line-height:1.8; }
+.service-link { min-height:44px; display:flex; align-items:center; margin-top:6px; }
+.geo-faq .service-card { border-top:3px solid #90aa90; padding:20px 22px; }
+.geo-faq .service-card h3 { font-size:1.08rem; }
+.geo-faq .service-card p { color:var(--text); font-size:.96rem; line-height:1.85; }
+.contact-card { background:linear-gradient(115deg,var(--hero-bg) 20%,var(--hero-fade) 100%); padding:28px; }
+.contact-check span { border-color:#a6b9a9; color:var(--hero-muted); }
+.social-link { align-items:center; justify-content:center; border-radius:10px; }
+.contact-card .btn,.hero-actions .btn { min-height:44px; }
+footer,footer a { color:var(--page-muted); }
+a:focus-visible { outline:2px solid #986b27; outline-offset:3px; }
+.hero a:focus-visible,.contact-card a:focus-visible,:root[data-forest-theme="night"] .section-head a:focus-visible,:root[data-forest-theme="night"] footer a:focus-visible { outline-color:#ead39a; }
+@media(max-width:820px) {
+  .hero-box { grid-template-columns:1fr; padding:28px 24px; gap:26px; }
+  .hero-forest { right:50%; transform:translateX(50%); top:0; width:min(95%,460px); height:280px; }
+  .profile-photo { grid-row:1; width:min(65%,240px); }
+}
+@media(max-width:700px) {
+  html { scroll-padding-top:122px; }
+  .hero { padding:22px 0 12px; }
+  .hero-box { padding:24px 20px; gap:24px; }
+  .hero h1 { font-size:clamp(1.65rem,7vw,2.15rem); }
+  .hero-forest { height:260px; width:min(96%,380px); }
+  .section { padding:16px 0 22px; }
+  .service-grid { gap:12px; }
+  .geo-faq .service-card { padding:17px 18px; }
+  .contact-card { padding:22px 18px; }
+  .contact-card .btn { justify-self:stretch; }
+  .jump-nav { gap:7px; }
+  .jump-nav a { padding:7px 11px; font-size:.85rem; }
+}
+@media(max-width:540px) {
+  .gallery { grid-template-columns:1fr; gap:12px; }
+  .gallery-item figcaption { font-size:.9rem; padding:10px 12px; }
+}
+@media(max-width:390px) {
+  .hero-forest { height:235px; }
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
