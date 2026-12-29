@@ -1,21 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {runInNewContext} from 'node:vm';
-const script=readFileSync(new URL('../about-theme.js',import.meta.url),'utf8');
-function setup(initial){
- let time=initial,interval,visibility;
- class FixedDate extends Date {constructor(...args){super(...(args.length?args:[time]));}}
- const doc={documentElement:{dataset:{}},hidden:false,addEventListener(name,handler){assert.equal(name,'visibilitychange');visibility=handler;}};
- runInNewContext(script,{Date:FixedDate,Intl,Number,document:doc,setInterval(fn,ms){assert.equal(ms,60000);interval=fn;}});
- return {theme:()=>doc.documentElement.dataset.forestTheme,set(t){time=t;},tick:()=>interval(),visibility:()=>visibility()};
-}
-test('Taipei day starts at 06:00 and night at 18:00, independent of client timezone',()=>{
- for(const [time,theme] of [['2027-03-15T21:59:59Z','night'],['2027-03-15T22:00:00Z','day'],['2027-03-16T09:59:59Z','day'],['2027-03-16T10:00:00Z','night']])assert.equal(setup(time).theme(),theme);
-});
-test('open page updates on timer and visibility change',()=>{
- const s=setup('2027-03-16T09:59:00Z');assert.equal(s.theme(),'day');s.set('2027-03-16T10:00:00Z');s.tick();assert.equal(s.theme(),'night');s.set('2027-03-16T22:00:00Z');s.visibility();assert.equal(s.theme(),'day');
-});
+import {createHash} from 'node:crypto';
 test('illustration is decorative and metadata remains canonical',()=>{
  const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(h,/<svg class="hero-forest"[^>]*aria-hidden="true"[^>]*focusable="false"/);
@@ -33,4 +19,16 @@ test('accepted personal introduction, CMS hooks and FAQs survive',()=>{
  assert.match(h,/data-about-photo="profile_photo"/);
  assert.match(h,/about-cms-preview/);
  assert.equal((h.match(/<article class="service-card"><h3>/g)||[]).length,4);
+});
+
+test('shared shell is opt-in and content and operational scripts are unchanged',()=>{
+ const h=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.match(h, /data-ww-theme-page/);
+ assert.match(h, /data-ww-page="about"/);
+ assert.match(h, /shared\/brand-v1\.css/);
+ assert.match(h, /shared\/brand-v1\.js/);
+ assert.doesNotMatch(h, /<script src="\.\/about-theme\.js/);
+ const hash=s=>createHash('sha256').update(s).digest('hex');
+ assert.equal(hash(h.match(/<header class="hero">[\s\S]*?(?=<footer)/)[0]),'136deedc1d170f4b02b1249b937cfb3592309fe1d0df72faa94ebee3efc7e439');
+ assert.equal(hash([...h.matchAll(/<script(?: [^>]*?)?>([\s\S]*?)<\/script>/g)].map(x=>x[1]).filter(x=>x.trim()).join('\n')),'12ca7e15c51d1cf6fa557c7e56ca4c1f23c655997205be8a3beaa96cda0adb14');
 });

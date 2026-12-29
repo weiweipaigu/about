@@ -7,13 +7,23 @@ import {resolve,sep,extname} from 'node:path';
 import {tmpdir} from 'node:os';
 const root=resolve('.'),out=resolve('qa-about');
 await mkdir(out,{recursive:true});
+// Resolve the deployed shared files once, and serve the exact bytes locally.
+const shared=new Map();
+for(const path of ['shared/brand-v1.css','shared/brand-v1.js','assets/07_Logo/logo.webp','assets/07_Logo/favicon.png']){
+ const data=process.env.WW_ASSET_DIR
+  ?await readFile(resolve(process.env.WW_ASSET_DIR,path))
+  :await (async()=>{const r=await fetch('https://www.weiweipaigu.com/'+path);assert.ok(r.ok,path);return Buffer.from(await r.arrayBuffer());})();
+ shared.set('/'+path,data);
+}
 const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
 const server=createServer(async(req,res)=>{
  const p=new URL(req.url,'http://127.0.0.1').pathname;
  try{
+  if(shared.has(p))return res.writeHead(200,{'content-type':types[extname(p)]}).end(shared.get(p));
   const file=resolve(root,'.'+p+(p.endsWith('/')?'index.html':''));
   if(!file.startsWith(root+sep))return res.writeHead(403).end();
-  const data=await readFile(file);
+  let data=await readFile(file);
+  if(extname(file)==='.html')data=data.toString().replaceAll('https://www.weiweipaigu.com/shared/brand-v1','/shared/brand-v1').replaceAll('https://www.weiweipaigu.com/assets/07_Logo/','/assets/07_Logo/');
   res.writeHead(200,{'content-type':types[extname(file)]||'application/octet-stream'}).end(data);
  }catch(e){res.writeHead(404).end(String(e));}
 });
@@ -30,7 +40,7 @@ try{
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);if(p){pending.delete(m.id);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);}}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text+' '+(m.params.exceptionDetails.exception?.description||''));});
  const call=(method,params={})=>new Promise((resolve,reject)=>{const id=++seq;pending.set(id,{resolve,reject});ws.send(JSON.stringify({id,method,params}));});
  await call('Runtime.enable');await call('Page.enable');await call('Network.enable');
- await call('Network.setBlockedURLs',{urls:['*aexhjnpskprtvpqbxriy.supabase.co*']});
+ await call('Network.setBlockedURLs',{urls:['*aexhjnpskprtvpqbxriy.supabase.co*','https://*']});
  await call('Emulation.setTimezoneOverride',{timezoneId:'Asia/Taipei'});
  const ev=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
  const base='http://127.0.0.1:'+server.address().port+'/';
@@ -54,12 +64,21 @@ try{
   for(const [label,width,height,mobile] of [['desktop',1280,1000,false],['mobile',390,844,true],['narrow',320,640,true]]){
    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile});
    await call('Page.navigate',{url:base});
-   await waitFor("document.documentElement.dataset.forestTheme && document.querySelector('.profile-photo img')?.naturalWidth>0 && window.__cmsReads===1");
-   const state=await ev(`(()=>{const d=document.documentElement,art=document.querySelector('.hero-forest'),card=document.querySelector('.service-card'),photo=document.querySelector('.profile-photo'),contact=document.querySelector('.contact-card'),links=[...document.querySelectorAll('.jump-nav a')];return {theme:d.dataset.forestTheme,day:getComputedStyle(art.querySelector('.day-detail')).display,night:getComputedStyle(art.querySelector('.night-detail')).display,bg:getComputedStyle(document.body).backgroundColor,card:getComputedStyle(card).backgroundColor,faqColor:getComputedStyle(document.querySelector('#faq h2')).color,contactGradient:getComputedStyle(contact).backgroundImage,overflow:d.scrollWidth>innerWidth,photoWidth:photo.getBoundingClientRect().width,buttons:[...document.querySelectorAll('.hero-actions .btn,.social-link,.jump-nav a')].every(n=>n.getBoundingClientRect().height>=44),links:links.map(a=>a.getAttribute('href')),targets:links.every(a=>document.querySelector(a.getAttribute('href'))),faq:document.querySelectorAll('#faq article').length,copy:document.querySelector('#experience').innerText.includes('還算混得過去，但還是想學有所用。'),gallery:document.querySelectorAll('#gallery figure').length}})()`);
-   assert.equal(state.theme,mode);assert.equal(state.day==='none',mode==='night');assert.equal(state.night==='none',mode==='day');assert.equal(state.bg,mode==='day'?'rgb(247, 245, 239)':'rgb(24, 45, 52)');assert.equal(state.card,'rgb(255, 255, 255)');
-   assert.equal(state.faqColor,mode==='day'?'rgb(32, 59, 48)':'rgb(245, 241, 231)');assert.ok(state.contactGradient.includes(mode==='day'?'rgb(32, 59, 48)':'rgb(20, 44, 57)'));
+   await waitFor("document.documentElement.dataset.wwTheme && document.querySelector('.profile-photo img')?.naturalWidth>0 && window.__cmsReads===1");
+   const state=await ev(`(()=>{const d=document.documentElement,art=document.querySelector('.hero-forest'),card=document.querySelector('.service-card'),photo=document.querySelector('.profile-photo'),contact=document.querySelector('.contact-card'),links=[...document.querySelectorAll('.jump-nav a')];return {theme:d.dataset.wwTheme,day:getComputedStyle(art.querySelector('.day-detail')).display,night:getComputedStyle(art.querySelector('.night-detail')).display,bg:getComputedStyle(document.body).backgroundColor,card:getComputedStyle(card).backgroundColor,faqColor:getComputedStyle(document.querySelector('#faq h2')).color,contactGradient:getComputedStyle(contact).backgroundColor,overflow:d.scrollWidth>innerWidth,photoWidth:photo.getBoundingClientRect().width,buttons:[...document.querySelectorAll('.hero-actions .btn,.social-link,.jump-nav a')].every(n=>n.getBoundingClientRect().height>=44),links:links.map(a=>a.getAttribute('href')),targets:links.every(a=>document.querySelector(a.getAttribute('href'))),faq:document.querySelectorAll('#faq article').length,copy:document.querySelector('#experience').innerText.includes('還算混得過去，但還是想學有所用。'),gallery:document.querySelectorAll('#gallery figure').length}})()`);
+   assert.equal(state.theme,mode);assert.equal(state.day==='none',mode==='night');assert.equal(state.night==='none',mode==='day');assert.equal(state.bg,mode==='day'?'rgb(243, 246, 245)':'rgb(20, 40, 50)');assert.equal(state.card,mode==='day'?'rgb(255, 255, 255)':'rgb(29, 53, 62)');
+   assert.equal(state.faqColor,mode==='day'?'rgb(24, 51, 45)':'rgb(232, 242, 238)');assert.ok(state.contactGradient===(mode==='day'?'rgb(18, 77, 64)':'rgb(21, 46, 73)'));
    assert.ok(!state.overflow&&state.buttons&&state.targets&&state.copy&&state.photoWidth>=150);assert.equal(state.faq,4);assert.equal(state.gallery,4);
    assert.deepEqual(state.links,['#services','#story','#experience','#gallerySection','#faq','#contact']);
+   await waitFor("document.querySelector('.ww-brand img')?.naturalWidth>0");
+   const shell=await ev(`(()=>{const h=document.querySelector('.ww-header'),f=document.querySelector('.ww-footer'),select=h.querySelector('select');return {links:[...h.querySelectorAll('.ww-nav a')].map(a=>a.dataset.wwLink),current:h.querySelector('[aria-current=page]').dataset.wwLink,logo:h.querySelector('img').naturalWidth>0,theme:select.value,enabled:!select.disabled,legal:[...f.querySelectorAll('a')].map(a=>a.href)}})()`);
+   assert.deepEqual(shell.links,['home','explore','calendar','shopping','about']);
+   assert.equal(shell.current,'about');assert.ok(shell.logo&&shell.enabled);assert.equal(shell.theme,'auto');
+   assert.deepEqual(shell.legal,['https://privacy.weiweipaigu.com/','https://terms.weiweipaigu.com/']);
+   await ev("(()=>{const s=document.querySelector('[data-ww-theme-control]');s.value='"+(mode==='day'?'night':'day')+"';s.dispatchEvent(new Event('change'))})()");
+   assert.equal(await ev("document.documentElement.dataset.wwTheme"),mode==='day'?'night':'day');
+   await ev("(()=>{const s=document.querySelector('[data-ww-theme-control]');s.value='auto';s.dispatchEvent(new Event('change'))})()");
+   assert.equal(await ev("document.documentElement.dataset.wwTheme"),mode);
    if(label!=='narrow')await shot(mode+'-'+label,mobile);
    if(label==='desktop'){
     await readyImages();
