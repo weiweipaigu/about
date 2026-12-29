@@ -1,57 +1,31 @@
 /* Shared day/night palette, with the portrait and existing content kept in focus. */
 :root {
-  --accent:#345744;
-  --text:#203b30;
-  --muted:#53685c;
-  --accent-soft:#e4ede4;
-  --bg:#f7f5ef;
-  --page-top:#e9eee4;
-  --page-muted:#53685c;
-  --page-heading:#203b30;
-  --page-kicker:#526b56;
-  --page-link:#345744;
-  --page-line:#cbd8cc;
-  --hero-bg:#203b30;
-  --hero-fade:#385343;
-  --hero-muted:#e0e8dc;
-  --forest-distant:#8d9e79;
-  --forest-middle:#647f62;
-  --forest-near:#2e5945;
-  --forest-leaf:#9cb587;
-  --forest-line:#d4d7b1;
-  --forest-light:#ead39a;
+  --accent:var(--ww-accent); --text:var(--ww-text); --muted:var(--ww-muted);
+  --accent-soft:var(--ww-soft); --bg:var(--ww-bg); --card:var(--ww-card);
+  --line:var(--ww-line); --warm:var(--ww-surface); --page-muted:var(--ww-muted);
+  --page-heading:var(--ww-text); --page-kicker:var(--ww-accent); --page-link:var(--ww-accent);
+  --page-line:var(--ww-line); --hero-bg:#124d40; --hero-fade:#124d40; --hero-muted:#d9eee3;
+  --forest-distant:#8d9e79; --forest-middle:#647f62; --forest-near:#2e5945;
+  --forest-leaf:#9cb587; --forest-line:#d4d7b1; --forest-light:#ffd478;
 }
-:root[data-forest-theme="night"] {
-  --bg:#182d34;
-  --page-top:#25434b;
-  --page-muted:#d7e2da;
-  --page-heading:#f5f1e7;
-  --page-kicker:#c1d4c9;
-  --page-link:#ead39a;
-  --page-line:#577477;
-  --hero-bg:#142c39;
-  --hero-fade:#28505a;
-  --hero-muted:#e2e8e4;
-  --forest-distant:#58767b;
-  --forest-middle:#365c60;
-  --forest-near:#203b43;
-  --forest-leaf:#6c9291;
-  --forest-line:#a9c2ba;
-  --forest-light:#f2e0ac;
+:root[data-ww-theme="night"] {
+  --hero-bg:#152e49; --hero-fade:#152e49; --hero-muted:#e2e8e4;
+  --forest-distant:#58767b; --forest-middle:#365c60; --forest-near:#203b43;
+  --forest-leaf:#6c9291; --forest-line:#a9c2ba; --forest-light:#ffd478;
 }
 body {
   font:16px/1.8 "Noto Sans TC","Microsoft JhengHei","PingFang TC","Segoe UI",sans-serif;
-  background:linear-gradient(172deg,var(--page-top) 0,var(--bg) 520px) no-repeat var(--bg);
+  background:var(--bg);
 }
-.wrap,.nav .wrap { width:min(92%,1120px); }
-.nav { background:#f7f5ef; }
+.wrap { width:min(calc(100% - 64px),1120px); }
+@media(max-width:640px){.wrap{width:calc(100% - 32px)}}
 .hero { padding:34px 0 18px; }
 .hero-box {
   isolation:isolate;
   position:relative;
   overflow:hidden;
   padding:32px 34px;
-  background:linear-gradient(115deg,var(--hero-bg) 20%,var(--hero-fade) 100%);
+  background:var(--hero-bg);
   grid-template-columns:minmax(0,1.45fr) minmax(245px,.72fr);
   gap:34px;
 }
@@ -69,8 +43,8 @@ body {
   user-select:none;
 }
 .hero-forest .night-detail { display:none; }
-:root[data-forest-theme="night"] .hero-forest .day-detail { display:none; }
-:root[data-forest-theme="night"] .hero-forest .night-detail { display:inline; }
+:root[data-ww-theme="night"] .hero-forest .day-detail { display:none; }
+:root[data-ww-theme="night"] .hero-forest .night-detail { display:inline; }
 .hero-actions .btn,.jump-nav a,.contact-card .btn,.social-link { min-height:44px; }
 .jump-nav a { display:inline-flex; align-items:center; padding:7px 13px; border-radius:10px; font-weight:600; }
 .jump-nav a:hover { background:var(--accent-soft); }
@@ -82,7 +56,7 @@ body {
 .section-head .geo-summary strong { color:var(--page-heading); }
 .section-head .geo-summary a { color:var(--page-link); }
 .card,.service-card,.highlight,.gallery-item { border-radius:16px; }
-.highlight { background:#fff; }
+.highlight { background:var(--ww-card); }
 .highlight-number { color:var(--accent); }
 .service-card { gap:6px; min-width:0; }
 .service-card h3 { line-height:1.45; overflow-wrap:anywhere; }
@@ -91,13 +65,13 @@ body {
 .geo-faq .service-card { border-top:3px solid #90aa90; padding:20px 22px; }
 .geo-faq .service-card h3 { font-size:1.08rem; }
 .geo-faq .service-card p { color:var(--text); font-size:.96rem; line-height:1.85; }
-.contact-card { background:linear-gradient(115deg,var(--hero-bg) 20%,var(--hero-fade) 100%); padding:28px; }
+.contact-card { background:var(--hero-bg); padding:28px; }
 .contact-check span { border-color:#a6b9a9; color:var(--hero-muted); }
 .social-link { align-items:center; justify-content:center; border-radius:10px; }
 .contact-card .btn,.hero-actions .btn { min-height:44px; }
 footer,footer a { color:var(--page-muted); }
 a:focus-visible { outline:2px solid #986b27; outline-offset:3px; }
-.hero a:focus-visible,.contact-card a:focus-visible,:root[data-forest-theme="night"] .section-head a:focus-visible,:root[data-forest-theme="night"] footer a:focus-visible { outline-color:#ead39a; }
+.hero a:focus-visible,.contact-card a:focus-visible,:root[data-ww-theme="night"] .section-head a:focus-visible,:root[data-ww-theme="night"] footer a:focus-visible { outline-color:#ead39a; }
 @media(max-width:820px) {
   .hero-box { grid-template-columns:1fr; padding:28px 24px; gap:26px; }
   .hero-forest { right:50%; transform:translateX(50%); top:0; width:min(95%,460px); height:280px; }
@@ -125,3 +99,18 @@ a:focus-visible { outline:2px solid #986b27; outline-offset:3px; }
   .hero-forest { height:235px; }
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Brand v1 migration: preserve the existing imagery, content and layout. */
+.hero-box {border-radius:var(--ww-radius)}
+.hero-kicker,.hero-role {color:var(--ww-highlight)}
+a:focus-visible,button:focus-visible,summary:focus-visible {outline-color:var(--ww-focus)}
+
+.card,.service-card,.highlight,.gallery-item {border-radius:var(--ww-radius);background:var(--ww-card)}
+.quote {background:var(--ww-surface)}
+.gallery-item img {background:var(--ww-surface)}
+.gallery-item figcaption,.jump-nav a {background:var(--ww-card)}
+.jump-nav a,.social-link {border-radius:var(--ww-control-radius)}
+.contact-card {background:var(--hero-bg)}
+.hero-actions .btn,.contact-card .btn {border-radius:var(--ww-control-radius);background:var(--ww-highlight);color:#18332d;border-color:var(--ww-highlight)}
+.hero-actions .secondary {background:transparent;color:#fff;border-color:#a8c4bb}
+.hero a:focus-visible,.contact-card a:focus-visible {outline-color:var(--ww-highlight)}
